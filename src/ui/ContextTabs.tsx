@@ -69,6 +69,8 @@ export function ContextTabs({ context, tabs }: { context: ActingContext; tabs: T
           name={t.name}
           options={{
             title: t.title,
+            // Stable across platforms for e2e: iOS and Android label tab buttons differently.
+            tabBarButtonTestID: `tab-${t.name}`,
             href: t.hidden ? null : undefined,
             tabBarIcon: ({ color, size }) => (
               <Ionicons name={t.icon} size={size} color={String(color)} />

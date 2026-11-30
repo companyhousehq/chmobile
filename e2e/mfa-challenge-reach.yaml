@@ -1,0 +1,11 @@
+# Helper: sign in as an MFA user and stop on the code screen. Env: EMAIL.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: "Enter your verification code"
+    timeout: 20000

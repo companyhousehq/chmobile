@@ -1,0 +1,22 @@
+# 0012 AC14 (part B): after five wrong codes (made through the API: POST /v1/auth/mfa/verify), a valid code (env CODE)
+# in the app is refused and the wait time is shown.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: "Enter your verification code"
+    timeout: 20000
+- tapOn:
+    text: "6-digit code.*"
+    index: 1
+- inputText: ${CODE}
+- tapOn: "Verify"
+- extendedWaitUntil:
+    visible: "Too many attempts.*"
+    timeout: 15000
+- assertNotVisible:
+    id: "tab-you"

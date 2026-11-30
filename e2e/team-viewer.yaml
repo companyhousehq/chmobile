@@ -1,0 +1,25 @@
+# 0012 AC11 (Viewer sees no invite control) and AC13 (no contact without read_contact). Signs in as qa-view
+# (Viewer of Sample Agency, created through the API).
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: qa-view@companyhouse.test
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible:
+      id: "tab-team"
+    timeout: 30000
+- tapOn:
+    id: "tab-team"
+# iOS drops the first tab tap after sign-in in some runs (see the 0012 verification file); tapping again is harmless.
+- tapOn:
+    id: "tab-team"
+- extendedWaitUntil:
+    visible: "Contact details are hidden.*"
+    timeout: 20000
+- assertVisible: "Dev Agent.*"
+- assertNotVisible: ".*@companyhouse.test.*"
+- assertNotVisible: "Invite someone"
+- assertNotVisible: "Invite people"

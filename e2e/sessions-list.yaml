@@ -8,9 +8,11 @@ appId: ng.companyhouse.app
       EMAIL: dev-owner@companyhouse.test
       PASSWORD: companyhouse-dev-only
 - extendedWaitUntil:
-    visible: "You, tab.*"
+    visible:
+      id: "tab-you"
     timeout: 30000
-- tapOn: "You, tab.*"
+- tapOn:
+    id: "tab-you"
 - tapOn: "Security.*"
 - tapOn: "Where you're signed in.*"
 - extendedWaitUntil:

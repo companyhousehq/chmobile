@@ -9,7 +9,7 @@ import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 
 /**
- * "You" tab (both contexts, spec 0012 Navigation). Account and security are
+ * "You" tab (both contexts, spec 0012 Navigation). Account, security,
  * companies, claims, workspaces and invitations are all reachable from here.
  */
 export function YouScreen() {

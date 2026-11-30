@@ -13,19 +13,23 @@ appId: ng.companyhouse.app
 - tapOn: "Switch context"
 - tapOn: "Sample Agency.*"
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 20000
-- tapOn: "Clients, tab.*"
+- tapOn:
+    id: "tab-clients"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000
 - takeScreenshot: 22-tab-clients
-- tapOn: "Team, tab.*"
+- tapOn:
+    id: "tab-team"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000
 - assertVisible: "Dev Agent.*"
-- tapOn: "Workspace, tab.*"
+- tapOn:
+    id: "tab-workspace"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000

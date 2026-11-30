@@ -22,10 +22,12 @@ appId: ng.companyhouse.app
 - takeScreenshot: 06-context-switcher
 - tapOn: "Sample Agency.*"
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 20000
 - launchApp:
     stopApp: true
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 30000

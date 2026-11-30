@@ -153,7 +153,7 @@ function ClaimForm({
         {step === 0 ? t.capacityTitle : step === 1 ? t.evidenceTitle : t.reviewTitle}
       </Text>
       {name ? <Text tone="text2">{t.forCompany(name)}</Text> : null}
-      <IndependenceNotice />
+      <IndependenceNotice claim />
 
       {step === 0 ? (
         <>

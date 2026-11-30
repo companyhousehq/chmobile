@@ -103,6 +103,7 @@ export const PERM = {
   membersManage: "workspace.members.manage",
   ownersManage: "workspace.owners.manage",
   rolesManage: "workspace.roles.manage",
+  analyticsRead: "workspace.analytics.read",
 } as const;
 
 export const MAX_CUSTOM_ROLES = 25;

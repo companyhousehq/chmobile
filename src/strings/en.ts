@@ -3,12 +3,14 @@
  * others can be added). Company House is independent of CAC and not a
  * government agency (rule 8); copy never implies otherwise.
  */
+import { analytics } from "./analytics";
 import { authorizations } from "./authorizations";
 import { company } from "./company";
 
 export const en = {
   co: company,
   az: authorizations,
+  an: analytics,
   appName: "Company House",
   common: {
     loading: "Loading",
@@ -267,7 +269,10 @@ export const en = {
     showPassword: "Show password",
     hidePassword: "Hide password",
     signingIn: "Signing in",
-    independence: "Company House is an independent service. It is not CAC or a government agency.",
+    independence: "Company House is an independent platform. It is not CAC or any government agency.",
+    // Same as the web's ClaimDisclaimer (rule 8, 0011 AC13).
+    claimIndependence:
+      "Company House is an independent platform. It is not CAC or any government agency. Approving a claim is Company House's own review of the evidence you supply. It does not mean CAC or any authority has confirmed anything.",
   },
   lock: {
     title: "Company House is locked",
@@ -283,7 +288,6 @@ export const en = {
     findNote:
       "Finding a company doesn't give you access to it. Company House is independent and isn't CAC or a government agency.",
     agencyLink: "I work for an agency",
-    account: "Account and security",
   },
   switcher: {
     title: "Switch context",

@@ -49,13 +49,13 @@ describe("FindCompanyScreen", () => {
     });
     await toStepTwo();
     expect(screen.getByText(/doesn't give you access/)).toBeTruthy();
-    expect(screen.getByText(/not CAC or a government agency/)).toBeTruthy();
+    expect(screen.getByText(/not CAC or any government agency/)).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText("Registration number"), "RC 123456");
     await fireEvent.changeText(screen.getByLabelText("Legal name"), "Acme Ltd");
     await fireEvent.press(screen.getByText("Look up company"));
     expect(await screen.findByText("This is my company")).toBeTruthy();
     expect(screen.getByText(/doesn't give you access/)).toBeTruthy();
-    expect(screen.getByText(/not CAC or a government agency/)).toBeTruthy();
+    expect(screen.getByText(/not CAC or any government agency/)).toBeTruthy();
   });
 
   it("offers 'this is a different company' for a possible duplicate and resends with confirm_distinct", async () => {

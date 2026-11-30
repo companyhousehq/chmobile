@@ -121,7 +121,7 @@ export function MyCompaniesScreen() {
           );
         })}
         <Button label={t.find} onPress={() => router.push("/companies/find")} />
-        <IndependenceNotice />
+        <IndependenceNotice claim />
       </QueryGate>
     </Screen>
   );

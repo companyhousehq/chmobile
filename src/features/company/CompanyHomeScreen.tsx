@@ -68,7 +68,7 @@ export function CompanyHomeScreen() {
                 tone={h.company.verification_status === "verified" ? "success" : "neutral"}
               />
             </Card>
-            <IndependenceNotice />
+            <IndependenceNotice claim />
             {h.owner_state === "ownerless" ? <Notice tone="warning">{t.ownerless}</Notice> : null}
             {can(perms, CPERM.ownersManage) && notices > 0 ? (
               <Row

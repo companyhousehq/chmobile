@@ -8,10 +8,11 @@ appId: ng.companyhouse.app
     id: "BackButton"
     optional: true
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 20000
 - tapOn:
-    text: "Clients, tab.*"
+    id: "tab-clients"
     retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "No clients yet.*"

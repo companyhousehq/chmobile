@@ -11,13 +11,15 @@ appId: ng.companyhouse.app
     visible: "Your role: Viewer"
     timeout: 30000
 - waitForAnimationToEnd
-- tapOn: "Agents.*, tab.*"
+- tapOn:
+    id: "tab-agents"
 # Observed: the first tap on Agents & advisers straight after sign-in is sometimes dropped; a second tap loads it.
 - runFlow:
     when:
       notVisible: "Active.*"
     commands:
-      - tapOn: "Agents.*, tab.*"
+      - tapOn:
+          id: "tab-agents"
 - extendedWaitUntil:
     visible: "Active \\(\\d+\\).*"
     timeout: 15000

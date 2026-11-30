@@ -4,13 +4,15 @@ import { strings } from "@/strings";
 import { Button } from "@/ui/Button";
 import { IndependenceNotice } from "@/ui/IndependenceNotice";
 import { Notice } from "@/ui/Notice";
+import { Row } from "@/ui/Row";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 
 /**
  * Business-owner start for a user with no company or workspace (0011 R4, AC4).
  * The user can find and claim a company, open their companies and claims,
- * the agency start, their account and sign-out, so nothing is a dead end.
+ * the agency start, their account, security (two-factor, sessions, app lock)
+ * and sign-out, so nothing is a dead end: this user has no You tab.
  */
 export default function Start() {
   const router = useRouter();
@@ -34,10 +36,15 @@ export default function Start() {
         variant="link"
         onPress={() => router.push("/start/agency")}
       />
-      <Button
-        label={strings.start.account}
-        variant="secondary"
+      <Row
+        title={strings.tabsYou.account}
+        hint={strings.tabsYou.accountHint}
         onPress={() => router.push("/account")}
+      />
+      <Row
+        title={strings.tabsYou.security}
+        hint={strings.tabsYou.securityHint}
+        onPress={() => router.push("/security")}
       />
       <Button label={strings.common.signOut} variant="link" onPress={() => void signOut()} />
     </Screen>

@@ -43,7 +43,7 @@ export function ClaimNoticesScreen() {
             ))}
           </>
         )}
-        <IndependenceNotice />
+        <IndependenceNotice claim />
       </QueryGate>
     </Screen>
   );

@@ -1,0 +1,26 @@
+# Shared subflow: from the start screen open Find your company and look up a registration number.
+# Env: REG (as typed), NAME (legal name). The legal-name input is the second "Legal name" match.
+appId: ng.companyhouse.app
+---
+- tapOn: "Find your company"
+- tapOn:
+    point: "92%,95%"
+    optional: true
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- tapOn:
+    text: "Registration number"
+    index: 1
+- inputText: ${REG}
+- tapOn: "Look up your company by.*"
+- assertVisible: "We will look for.*"
+- tapOn:
+    text: "Legal name"
+    index: 1
+- inputText: ${NAME}
+- tapOn: "Look up your company by.*"
+- tapOn: "Look up company"
+- extendedWaitUntil:
+    visible: "What we found|We found this company|We added this company|These look like.*"
+    timeout: 20000

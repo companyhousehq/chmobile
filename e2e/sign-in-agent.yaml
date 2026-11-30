@@ -7,9 +7,11 @@ appId: ng.companyhouse.app
       EMAIL: dev-agent@companyhouse.test
       PASSWORD: companyhouse-dev-only
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 30000
-- assertVisible: "Team, tab.*"
+- assertVisible:
+    id: "tab-team"
 - assertNotVisible: ".*Find your company.*"
 - assertNotVisible: "I work for an agency"
 - assertNotVisible: "Switch context"

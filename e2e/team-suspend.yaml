@@ -1,0 +1,29 @@
+# 0012 AC12: an Owner suspends (ACTION=Suspend) or reinstates (ACTION=Reinstate) a non-Owner member from the
+# action sheet. Signs in as dev-agent. Env: MEMBER (e.g. "Qa Finance"), ACTION.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: dev-agent@companyhouse.test
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible:
+      id: "tab-team"
+    timeout: 30000
+- tapOn:
+    id: "tab-team"
+- tapOn:
+    id: "tab-team"
+- scrollUntilVisible:
+    element: "Actions: ${MEMBER}"
+    centerElement: true
+- tapOn: "Actions: ${MEMBER}"
+- tapOn: "${ACTION}"
+- tapOn:
+    text: "${ACTION}"
+    index: 1
+    optional: true
+- extendedWaitUntil:
+    visible: ".*(is suspended|is active again).*"
+    timeout: 15000

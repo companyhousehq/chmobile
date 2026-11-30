@@ -1,0 +1,16 @@
+# 0012 AC15 part 2: from the setup screen, confirm with a code (env CODE), reach the recovery-codes screen.
+appId: ng.companyhouse.app
+---
+- tapOn: "I've added it"
+- extendedWaitUntil:
+    visible: "Enter the code to confirm"
+    timeout: 15000
+- tapOn:
+    text: "6-digit code.*"
+    index: 1
+- inputText: ${CODE}
+- tapOn: "Confirm and turn on"
+- extendedWaitUntil:
+    visible: "Save your recovery codes|Your recovery codes"
+    timeout: 20000
+- assertVisible: "Company House doesn't keep these codes.*"

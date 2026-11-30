@@ -1,0 +1,36 @@
+# 0012 AC11: an Administrator invites as Finance (succeeds) and is not offered Owner. Signs in as qa-admin
+# (Administrator of Sample Agency). Env: INVITEE (email to invite).
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: qa-admin@companyhouse.test
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible:
+      id: "tab-team"
+    timeout: 30000
+- tapOn:
+    id: "tab-team"
+- tapOn:
+    id: "tab-team"
+- extendedWaitUntil:
+    visible: "Invite someone"
+    timeout: 20000
+- tapOn: "Invite someone"
+- extendedWaitUntil:
+    visible: "Send invitation"
+    timeout: 15000
+- tapOn:
+    text: "Email address.*"
+    index: 1
+- inputText: ${INVITEE}
+- scrollUntilVisible:
+    element: "Finance"
+- assertNotVisible: "Owner"
+- tapOn: "Finance"
+- tapOn: "Send invitation"
+- extendedWaitUntil:
+    visible: "Invitation sent.*"
+    timeout: 15000

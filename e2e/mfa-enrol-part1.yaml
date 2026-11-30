@@ -1,0 +1,32 @@
+# 0012 AC15 part 1: sign in, Security > Turn on two-factor, password step, stop on the setup screen
+# (open-in-authenticator, setup key, QR). Env: EMAIL.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible:
+      id: "tab-you"
+    timeout: 30000
+- tapOn:
+    id: "tab-you"
+- tapOn:
+    id: "tab-you"
+- tapOn: "Security.*"
+- tapOn: "Turn on two-factor sign-in"
+- extendedWaitUntil:
+    visible: "Confirm it.s you"
+    timeout: 15000
+- tapOn:
+    text: "Your password"
+    index: 1
+- inputText: companyhouse-dev-only
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Add Company House to your authenticator"
+    timeout: 20000
+- assertVisible: "Open in authenticator app"
+- assertVisible: "Or type this setup key.*"

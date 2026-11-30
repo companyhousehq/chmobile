@@ -1,0 +1,43 @@
+# 0012 AC1: sign up in the app; check-email screen shows, and shows the same for an already-registered email.
+# Env: EMAIL (unique), NAME. The password is fixed.
+appId: ng.companyhouse.app
+---
+- runFlow: _launch.yaml
+- tapOn: "Create.*account.*"
+- extendedWaitUntil:
+    visible: "Create your account"
+    timeout: 15000
+- tapOn:
+    text: "Full name"
+    index: 1
+- inputText: ${NAME}
+- tapOn:
+    text: "Email address"
+    index: 1
+- inputText: ${EMAIL}
+- tapOn:
+    text: "Password"
+    index: 1
+- inputText: "companyhouse-dev-only"
+- tapOn:
+    point: "91%,58%"
+    optional: true
+- tapOn:
+    text: "Password"
+    index: 1
+- eraseText: 30
+- inputText: "companyhouse-dev-only"
+- tapOn: "Create your account"
+- scrollUntilVisible:
+    element: "I accept.*"
+- tapOn:
+    text: "I accept.*"
+    point: "4%,30%"
+- scrollUntilVisible:
+    element: "Create account"
+    direction: DOWN
+- tapOn: "Create account"
+- extendedWaitUntil:
+    visible: "Check your email"
+    timeout: 20000
+- assertVisible: ".*doesn't give you access to any company or workspace.*"

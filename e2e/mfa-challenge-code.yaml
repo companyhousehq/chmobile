@@ -1,0 +1,29 @@
+# Helper: on the code screen, type a code (env CODE) and reach the signed-in tabs, then open Make new recovery codes
+# and submit with the password and env REGEN (a recovery code, to prove it is refused).
+appId: ng.companyhouse.app
+---
+- tapOn:
+    text: "6-digit code.*"
+    index: 1
+- inputText: ${CODE}
+- tapOn: "Verify"
+- extendedWaitUntil:
+    visible:
+      id: "tab-you"
+    timeout: 20000
+- tapOn:
+    id: "tab-you"
+- tapOn: "Security.*"
+- tapOn: "Make new recovery codes"
+- extendedWaitUntil:
+    visible: "Authenticator code"
+    timeout: 15000
+- tapOn:
+    text: "Your password"
+    index: 1
+- inputText: companyhouse-dev-only
+- tapOn:
+    text: "Authenticator code"
+    index: 1
+- inputText: ${REGEN}
+- tapOn: "Make new codes"

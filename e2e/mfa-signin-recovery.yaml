@@ -1,0 +1,26 @@
+# 0012 AC14 (part A): MFA user signs in, sees the code screen, switches to a recovery code, and reaches the app.
+# Env: EMAIL, RECOVERY.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: "Enter your verification code"
+    timeout: 20000
+- assertVisible: "Use a recovery code instead"
+- tapOn: "Use a recovery code instead"
+- extendedWaitUntil:
+    visible: "Use my authenticator app instead"
+    timeout: 10000
+- tapOn:
+    text: "Recovery code"
+    index: 1
+- inputText: ${RECOVERY}
+- tapOn: "Verify"
+- extendedWaitUntil:
+    visible:
+      id: "tab-you"
+    timeout: 20000

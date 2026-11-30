@@ -12,10 +12,11 @@ appId: ng.companyhouse.app
     visible: "Your role: Owner"
     timeout: 30000
 - extendedWaitUntil:
-    visible: "Agents & advisers, tab.*"
+    visible:
+      id: "tab-agents"
     timeout: 20000
 - tapOn:
-    text: "Agents & advisers, tab.*"
+    id: "tab-agents"
     retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "Waiting for you.*"

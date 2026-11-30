@@ -72,9 +72,7 @@ describe("ClaimStatusScreen", () => {
     expect(screen.getByText("Add evidence")).toBeTruthy();
     expect(screen.getByText("Withdraw claim")).toBeTruthy();
     expect(
-      screen.getByText(
-        "Company House is an independent service. It is not CAC or a government agency.",
-      ),
+      screen.getByText(/Approving a claim is Company House's own review of the evidence you supply\./),
     ).toBeTruthy();
   });
 
@@ -84,6 +82,6 @@ describe("ClaimStatusScreen", () => {
     expect(screen.queryByText("Add evidence")).toBeNull();
     expect(screen.queryByText("Withdraw claim")).toBeNull();
     expect(screen.getByText("Not approved")).toBeTruthy();
-    expect(screen.getByText(/independent service/)).toBeTruthy();
+    expect(screen.getByText(/independent platform/)).toBeTruthy();
   });
 });

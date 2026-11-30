@@ -1,0 +1,28 @@
+# 0012 AC8: a user with no memberships creates an agency workspace. Env: EMAIL, NAME, EXPECT (regex shown after submit).
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: "I work for an agency"
+    timeout: 30000
+- tapOn: "I work for an agency"
+- tapOn: "Create a workspace"
+- extendedWaitUntil:
+    visible: "With a team"
+    timeout: 15000
+- tapOn: "With a team"
+- tapOn:
+    text: "Agency name"
+    index: 1
+- inputText: ${NAME}
+- tapOn: "How will you work?"
+- scrollUntilVisible:
+    element: "Create workspace"
+- tapOn: "Create workspace"
+- extendedWaitUntil:
+    visible: ${EXPECT}
+    timeout: 20000

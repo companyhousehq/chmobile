@@ -9,8 +9,10 @@ appId: ng.companyhouse.app
 - extendedWaitUntil:
     visible: "Sample Holdings Limited"
     timeout: 30000
-- assertVisible: "People, tab.*"
-- assertVisible: "Agents & advisers, tab.*"
+- assertVisible:
+    id: "tab-people"
+- assertVisible:
+    id: "tab-agents"
 - assertVisible: "Your role: Owner"
 - assertNotVisible: "Switch.*"
 - takeScreenshot: 02-company-home

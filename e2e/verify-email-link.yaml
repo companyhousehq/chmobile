@@ -1,0 +1,30 @@
+# 0012 AC2: the verification link opens the app on a password screen; a wrong password shows the invalid-link
+# message, the right one confirms. Env: LINK (companyhouse://verify-email?token=...), WRONG, RIGHT.
+appId: ng.companyhouse.app
+---
+- runFlow: _launch.yaml
+- openLink: ${LINK}
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible: "Confirm your email"
+    timeout: 20000
+- tapOn:
+    text: "Password"
+    index: 1
+- inputText: ${WRONG}
+- tapOn: "Confirm email"
+- extendedWaitUntil:
+    visible: ".*link.*"
+    timeout: 15000
+- assertNotVisible: "Email confirmed"
+- tapOn:
+    text: "Password"
+    index: 1
+- eraseText: 40
+- inputText: ${RIGHT}
+- tapOn: "Confirm email"
+- extendedWaitUntil:
+    visible: "Email confirmed"
+    timeout: 15000

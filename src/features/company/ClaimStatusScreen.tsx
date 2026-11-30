@@ -51,7 +51,7 @@ export function ClaimStatusScreen() {
         <QueryGate queries={[claim]}>
           {claim.data ? <ClaimBody claim={claim.data} /> : null}
         </QueryGate>
-        <IndependenceNotice />
+        <IndependenceNotice claim />
       </Screen>
     </PrivacyScreen>
   );

@@ -13,10 +13,11 @@ appId: ng.companyhouse.app
 - tapOn: "Switch context"
 - tapOn: "Sample Agency.*"
 - extendedWaitUntil:
-    visible: "Clients, tab.*"
+    visible:
+      id: "tab-clients"
     timeout: 20000
 - tapOn:
-    text: "Clients, tab.*"
+    id: "tab-clients"
     retryTapIfNoChange: true
 - tapOn: "Find a company.*"
 - tapOn:

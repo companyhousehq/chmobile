@@ -10,19 +10,22 @@ appId: ng.companyhouse.app
 - extendedWaitUntil:
     visible: "Your role: Owner"
     timeout: 30000
-- tapOn: "Profile, tab.*"
+- tapOn:
+    id: "tab-profile"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000
 - assertVisible: "Sample Holdings Limited.*"
 - takeScreenshot: 20-tab-profile
-- tapOn: "People, tab.*"
+- tapOn:
+    id: "tab-people"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000
 - assertVisible: "Dev Owner.*"
 - takeScreenshot: 21-tab-people
-- tapOn: "Agents.*, tab.*"
+- tapOn:
+    id: "tab-agents"
 - extendedWaitUntil:
     notVisible: "Loading.*"
     timeout: 15000

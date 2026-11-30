@@ -1,0 +1,12 @@
+# 0012 AC16 (acknowledgement half): Finish is refused until "I have saved these codes" is ticked.
+appId: ng.companyhouse.app
+---
+- scrollUntilVisible:
+    element: "Finish"
+- tapOn: "Finish"
+- assertVisible: "Tick the box to confirm you saved them first."
+- tapOn:
+    text: "I have saved these codes.*"
+    point: "4%,50%"
+- tapOn: "Finish"
+- assertNotVisible: "Your recovery codes"

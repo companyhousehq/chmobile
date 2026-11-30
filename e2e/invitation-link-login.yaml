@@ -1,0 +1,12 @@
+# 0012 AC10 / 0011 AC10: after an invitation link was opened while signed out, signing in returns to the same
+# invitation screen. Env: EMAIL, EXPECT. (Run after the link was delivered, see the verification file.)
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _login-form.yaml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: ${EXPECT}
+    timeout: 30000

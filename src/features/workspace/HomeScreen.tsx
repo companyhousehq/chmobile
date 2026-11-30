@@ -8,6 +8,7 @@ import { Button } from "@/ui/Button";
 import { Card } from "@/ui/Card";
 import { Notice } from "@/ui/Notice";
 import { QueryGate } from "@/ui/QueryGate";
+import { Row } from "@/ui/Row";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
 
@@ -66,6 +67,13 @@ export function HomeScreen() {
                 />
               ) : null}
             </Card>
+            {can(perms, PERM.analyticsRead) ? (
+              <Row
+                title={strings.an.entry}
+                hint={strings.an.entryHint}
+                onPress={() => router.push(`/w/${id}/performance` as Href)}
+              />
+            ) : null}
             <Notice>{t.clientsNote}</Notice>
           </>
         ) : null}

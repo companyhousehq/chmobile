@@ -1,0 +1,19 @@
+# 0012 AC2 (correct password): the verification link opens the password screen and confirms. Env: LINK, RIGHT.
+appId: ng.companyhouse.app
+---
+- runFlow: _launch.yaml
+- openLink: ${LINK}
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible: "Confirm your email"
+    timeout: 20000
+- tapOn:
+    text: "Password"
+    index: 1
+- inputText: ${RIGHT}
+- tapOn: "Confirm email"
+- extendedWaitUntil:
+    visible: "Email confirmed"
+    timeout: 15000

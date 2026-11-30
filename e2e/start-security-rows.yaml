@@ -1,0 +1,18 @@
+# 0012 D4 re-check: a user with no memberships gets Account details and Security rows on the start screen.
+appId: ng.companyhouse.app
+---
+- runFlow:
+    file: _signin.yaml
+    env:
+      EMAIL: dev-claimant@companyhouse.test
+      PASSWORD: companyhouse-dev-only
+- extendedWaitUntil:
+    visible: "I work for an agency"
+    timeout: 30000
+- assertVisible: "Account details.*"
+- assertVisible: "Security.*"
+- tapOn: "Security.*"
+- assertVisible: "Two-factor sign-in.*"
+- assertVisible: "Where you.re signed in.*"
+- assertVisible: "App lock.*"
+- takeScreenshot: d4-security-menu
