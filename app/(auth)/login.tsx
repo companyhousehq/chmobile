@@ -91,6 +91,11 @@ export default function Login() {
         variant="secondary"
         onPress={() => router.push("/signup")}
       />
+      <Button
+        label={strings.econ.publicHire.entryButton}
+        variant="link"
+        onPress={() => router.push("/hire")}
+      />
       <IndependenceNotice />
     </Screen>
   );

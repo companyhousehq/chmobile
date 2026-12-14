@@ -84,6 +84,36 @@ export function CompanyHomeScreen() {
               onPress={() => router.push(`/c/${id}/activity` as Href)}
             />
             <Row
+              title={strings.cmp.obligations.title}
+              hint={strings.cmp.obligations.hint}
+              onPress={() => router.push(`/c/${id}/obligations` as Href)}
+            />
+            <Row
+              title={strings.cmp.calendar.title}
+              hint={strings.cmp.calendar.hint}
+              onPress={() => router.push(`/c/${id}/calendar` as Href)}
+            />
+            <Row
+              title={strings.cmp.assistant.title}
+              hint={strings.cmp.assistant.hint}
+              onPress={() => router.push(`/c/${id}/assistant` as Href)}
+            />
+            <Row
+              title={strings.econ.vault.title}
+              hint={strings.econ.vault.hint}
+              onPress={() => router.push(`/c/${id}/documents` as Href)}
+            />
+            <Row
+              title={strings.econ.billing.title}
+              hint={strings.econ.billing.hint}
+              onPress={() => router.push(`/c/${id}/billing` as Href)}
+            />
+            <Row
+              title={strings.econ.marketplace.companyTitle}
+              hint={strings.econ.marketplace.companyHint}
+              onPress={() => router.push(`/c/${id}/marketplace` as Href)}
+            />
+            <Row
               title={t.profile}
               hint={t.profileHint}
               onPress={() => router.navigate(`/c/${id}/profile` as Href)}

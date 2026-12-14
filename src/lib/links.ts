@@ -71,6 +71,9 @@ const EMAIL_PATHS: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^\/w\/([^/]+)\/companies$/, (m) => `/w/${m[1]}/clients?tab=requests`],
   [/^\/w\/([^/]+)\/settings\/(?:verification|capabilities)$/, (m) => `/w/${m[1]}/workspace`],
   [/^\/account\/security$/, () => "/security"],
+  [/^\/notifications(?:\/[^/]+)?$/, () => "/account/notifications"],
+  [/^\/start-a-business$/, () => "/hire?intent=start_business"],
+  [/^\/get-help$/, () => "/hire?intent=help_with_company"],
 ];
 
 /** The app path for an emailed web path, or null when the link needs no rewrite. */

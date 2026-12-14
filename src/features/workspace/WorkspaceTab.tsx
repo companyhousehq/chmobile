@@ -77,6 +77,21 @@ export function WorkspaceTab() {
               hint={t.profileHint}
               onPress={() => router.push(`/w/${id}/profile` as Href)}
             />
+            <Row
+              title={strings.econ.partner.title}
+              hint={strings.econ.partner.hint}
+              onPress={() => router.push(`/w/${id}/partners` as Href)}
+            />
+            <Row
+              title={strings.econ.marketplace.providerTitle}
+              hint={strings.econ.marketplace.providerHint}
+              onPress={() => router.push(`/w/${id}/marketplace` as Href)}
+            />
+            <Row
+              title={strings.econ.marketplace.openProjects}
+              hint={strings.econ.marketplace.openProjectsHint}
+              onPress={() => router.push(`/w/${id}/projects` as Href)}
+            />
             {showRoles(w.type, perms) ? (
               <Row
                 title={t.roles}

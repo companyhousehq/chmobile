@@ -35,6 +35,16 @@ export function YouScreen() {
         onPress={() => router.push("/account")}
       />
       <Row
+        title={strings.cmp.notifications.title}
+        hint={strings.cmp.notifications.hint}
+        onPress={() => router.push("/account/notifications")}
+      />
+      <Row
+        title={strings.cmp.privacy.title}
+        hint={strings.cmp.privacy.hint}
+        onPress={() => router.push("/account/privacy")}
+      />
+      <Row
         title={strings.tabsYou.security}
         hint={strings.tabsYou.securityHint}
         onPress={() => router.push("/security")}
@@ -48,6 +58,11 @@ export function YouScreen() {
         title={strings.tabsYou.workspaces}
         hint={strings.tabsYou.workspacesHint}
         onPress={() => router.push("/workspaces")}
+      />
+      <Row
+        title={strings.econ.marketplace.openProjects}
+        hint={strings.econ.marketplace.openProjectsHint}
+        onPress={() => router.push("/projects")}
       />
       <Button label={strings.common.signOut} variant="secondary" onPress={() => void signOut()} />
     </Screen>

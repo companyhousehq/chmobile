@@ -72,7 +72,9 @@ describe("ClaimStatusScreen", () => {
     expect(screen.getByText("Add evidence")).toBeTruthy();
     expect(screen.getByText("Withdraw claim")).toBeTruthy();
     expect(
-      screen.getByText(/Approving a claim is Company House's own review of the evidence you supply\./),
+      screen.getByText(
+        /Approving a claim is Company House's own review of the evidence you supply\./,
+      ),
     ).toBeTruthy();
   });
 
