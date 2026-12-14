@@ -8,22 +8,28 @@ export function Badge({
   tone = "neutral",
 }: {
   label: string;
-  tone?: "success" | "warning" | "neutral" | "danger";
+  tone?: "accent" | "info" | "success" | "warning" | "neutral" | "danger";
 }) {
   const { c } = useTheme();
   const bg = {
+    accent: c.accentSoft,
+    info: c.infoBg,
     success: c.successBg,
     warning: c.warningBg,
     neutral: c.neutralBg,
     danger: c.dangerBg,
   }[tone];
   const fg = {
+    accent: c.accentStrong,
+    info: c.infoFg,
     success: c.successFg,
     warning: c.warningFg,
     neutral: c.neutralFg,
     danger: c.dangerFg,
   }[tone];
   const line = {
+    accent: c.accentSoft2,
+    info: c.infoLine,
     success: c.successLine,
     warning: c.warningLine,
     neutral: c.neutralLine,
