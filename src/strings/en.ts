@@ -6,11 +6,15 @@
 import { analytics } from "./analytics";
 import { authorizations } from "./authorizations";
 import { company } from "./company";
+import { compliance } from "./compliance";
+import { economics } from "./economics";
 
 export const en = {
   co: company,
   az: authorizations,
   an: analytics,
+  cmp: compliance,
+  econ: economics,
   appName: "Company House",
   common: {
     loading: "Loading",
@@ -269,7 +273,8 @@ export const en = {
     showPassword: "Show password",
     hidePassword: "Hide password",
     signingIn: "Signing in",
-    independence: "Company House is an independent platform. It is not CAC or any government agency.",
+    independence:
+      "Company House is an independent platform. It is not CAC or any government agency.",
     // Same as the web's ClaimDisclaimer (rule 8, 0011 AC13).
     claimIndependence:
       "Company House is an independent platform. It is not CAC or any government agency. Approving a claim is Company House's own review of the evidence you supply. It does not mean CAC or any authority has confirmed anything.",
