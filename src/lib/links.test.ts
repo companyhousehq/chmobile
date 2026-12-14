@@ -31,6 +31,9 @@ describe("emailed web paths", () => {
     expect(rewriteEmailPath(`${h}/w/w1/settings/verification`)).toBe("/w/w1/workspace");
     expect(rewriteEmailPath(`${h}/w/w1/settings/capabilities`)).toBe("/w/w1/workspace");
     expect(rewriteEmailPath(`${h}/account/security`)).toBe("/security");
+    expect(rewriteEmailPath(`${h}/notifications`)).toBe("/account/notifications");
+    expect(rewriteEmailPath(`${h}/start-a-business`)).toBe("/hire?intent=start_business");
+    expect(rewriteEmailPath(`${h}/get-help`)).toBe("/hire?intent=help_with_company");
     expect(rewriteEmailPath("companyhouse://c/c1/authorizations")).toBe("/c/c1/agents");
   });
   it("leaves other paths alone", () => {
