@@ -57,11 +57,6 @@ export const econApi = {
     ),
   cancelSubscription: (companyId: string) =>
     api.request<void>(`${co(companyId)}/billing/cancel`, { method: "POST" }),
-  redeemWholesaleSeat: (companyId: string, code: string) =>
-    api.request<void>(`${co(companyId)}/billing/redeem-wholesale-seat`, {
-      method: "POST",
-      body: { code },
-    }),
 
   // Partner Network (0024 / 0033)
   getPartnerDashboard: (workspaceId: string) =>

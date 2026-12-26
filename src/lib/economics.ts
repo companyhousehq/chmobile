@@ -84,7 +84,6 @@ export interface PartnerProfile {
   payout_account_name?: string;
   tax_entity_type?: string;
   workspace_verified: boolean;
-  wholesale_enabled: boolean;
 }
 
 export interface PartnerCommissionItem {
@@ -99,16 +98,6 @@ export interface PartnerCommissionItem {
   created_at: string;
 }
 
-export interface PartnerWholesaleSeatItem {
-  id: string;
-  code: string;
-  plan_code: string;
-  status: string;
-  wholesale_price_minor: number;
-  list_price_cap_minor: number;
-  expires_at: string;
-}
-
 export interface PartnerDashboardResponse {
   enrolled: boolean;
   profile?: PartnerProfile | null;
@@ -116,7 +105,6 @@ export interface PartnerDashboardResponse {
   pending_cooling_off_minor: number;
   total_paid_minor: number;
   commissions: PartnerCommissionItem[];
-  wholesale_seats: PartnerWholesaleSeatItem[];
 }
 
 export interface MarketplaceListing {
@@ -219,10 +207,6 @@ export function formatNgnMinor(minor: number | null | undefined): string {
 export function formatBpsPercent(bps: number | null | undefined): string {
   const pct = (bps ?? 0) / 100;
   return Number.isInteger(pct) ? `${pct}%` : `${pct.toFixed(2)}%`;
-}
-
-export function normalizeWholesaleCode(raw: string): string {
-  return raw.trim().toUpperCase().replace(/\s+/g, "");
 }
 
 export function isValidNuban(raw: string): boolean {

@@ -18,7 +18,7 @@ import { TextField } from "@/ui/TextField";
 
 const t = strings.econ.partner;
 
-/** Partner Network dashboard, NUBAN account verification, commissions & wholesale seats (Specs 0024/0033 mobile parity). */
+/** Partner Network dashboard, NUBAN account verification, and commissions (Specs 0024/0033 mobile parity). */
 export function PartnerDashboardScreen() {
   const workspaceId = useWorkspaceId();
   const query = usePartnerDashboard(workspaceId);
@@ -166,27 +166,6 @@ export function PartnerDashboardScreen() {
                   </Card>
                 ))
               )}
-
-              {(data.wholesale_seats ?? []).length > 0 ? (
-                <>
-                  <Text variant="footnote" bold tone="textMuted" accessibilityRole="header">
-                    {t.seatsHeading}
-                  </Text>
-                  {data.wholesale_seats.map((seat) => (
-                    <Card key={seat.id}>
-                      <View style={styles.row}>
-                        <Text bold>{seat.code}</Text>
-                        <Badge label={seat.status} tone="accent" />
-                      </View>
-                      <Text variant="footnote" tone="text2">
-                        Plan: {seat.plan_code} · Wholesale:{" "}
-                        {formatNgnMinor(seat.wholesale_price_minor)} · Cap:{" "}
-                        {formatNgnMinor(seat.list_price_cap_minor)}
-                      </Text>
-                    </Card>
-                  ))}
-                </>
-              ) : null}
             </>
           )
         ) : null}

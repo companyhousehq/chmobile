@@ -2,13 +2,9 @@
 export const economics = {
   billing: {
     title: "Billing & plan",
-    hint: "Subscription plan, usage limits, invoices and wholesale seat codes.",
+    hint: "Subscription plan, usage limits and invoices.",
     freeNotice:
       "Every company gets a permanent Free Company Record baseline. Upgrade for full compliance engine, calendar automation, sharing rooms, and AI quota.",
-    redeemHeading: "Redeem a partner wholesale Year-1 seat",
-    redeemLabel: "Wholesale code (e.g. CHWS-...)",
-    redeemBtn: "Redeem Year-1 seat",
-    redeemed: "Wholesale seat redeemed! Your company plan is now active.",
     plansHeading: "Available company plans",
     subscribeAnnual: "Subscribe annually",
     payInvoice: "Pay invoice",
@@ -27,7 +23,7 @@ export const economics = {
   },
   partner: {
     title: "Partner network",
-    hint: "Free Agent Workspace, tier commissions, wholesale seats and NUBAN payouts.",
+    hint: "Free Agent Workspace, tier commissions and NUBAN payouts.",
     freeNotice:
       "Agent Workspaces are 100% free with zero platform subscription fees. Grow your active paying client portfolio to unlock higher recurring commission tiers.",
     enrollBtn: "Join Partner Network",
@@ -41,7 +37,6 @@ export const economics = {
     payoutSaved: "Payout bank profile saved.",
     commissionsHeading: "Commission ledger",
     noCommissions: "No commission records yet.",
-    seatsHeading: "Wholesale Year-1 seats",
   },
   marketplace: {
     companyTitle: "Find a compliance agent",

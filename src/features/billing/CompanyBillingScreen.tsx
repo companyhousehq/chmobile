@@ -1,10 +1,9 @@
 import { Stack } from "expo-router";
-import { useState } from "react";
 import { Linking, StyleSheet, View } from "react-native";
 import { useCompanyId } from "@/features/company/useCompanyId";
 import { econApi, useCompanyBilling, useInvalidateEcon } from "@/lib/api/economics";
 import { formatShortDate } from "@/lib/compliance";
-import { formatNgnMinor, normalizeWholesaleCode } from "@/lib/economics";
+import { formatNgnMinor } from "@/lib/economics";
 import { useAction } from "@/lib/useAction";
 import { strings } from "@/strings";
 import { space } from "@/theme/tokens";
@@ -15,31 +14,16 @@ import { Notice } from "@/ui/Notice";
 import { QueryGate } from "@/ui/QueryGate";
 import { Screen } from "@/ui/Screen";
 import { Text } from "@/ui/Text";
-import { TextField } from "@/ui/TextField";
 
 const t = strings.econ.billing;
 
-/** Company billing, entitlements, invoices & wholesale Year-1 seat redemption (Specs 0023/0032 mobile parity). */
+/** Company billing, entitlements & invoices (Specs 0023/0032 mobile parity). */
 export function CompanyBillingScreen() {
   const companyId = useCompanyId();
   const query = useCompanyBilling(companyId);
   const inv = useInvalidateEcon();
 
-  const [seatCode, setSeatCode] = useState("");
-  const [banner, setBanner] = useState<string | null>(null);
-
-  const redeem = useAction(async () => {
-    setBanner(null);
-    const code = normalizeWholesaleCode(seatCode);
-    if (!code) return;
-    await econApi.redeemWholesaleSeat(companyId, code);
-    setSeatCode("");
-    await inv.billing(companyId);
-    setBanner(t.redeemed);
-  });
-
   const subscribe = useAction(async (planCode: string) => {
-    setBanner(null);
     const res = await econApi.subscribeCompany(companyId, {
       plan_code: planCode,
       billing_cycle: "annual",
@@ -72,8 +56,6 @@ export function CompanyBillingScreen() {
     <Screen edges={["bottom"]}>
       <Stack.Screen options={{ title: t.title }} />
       <Notice tone="info">{t.freeNotice}</Notice>
-      {banner ? <Notice tone="success">{banner}</Notice> : null}
-      {redeem.error ? <Notice tone="danger">{redeem.error}</Notice> : null}
       {subscribe.error ? <Notice tone="danger">{subscribe.error}</Notice> : null}
       {payInvoice.error ? <Notice tone="danger">{payInvoice.error}</Notice> : null}
       {cancel.error ? <Notice tone="danger">{cancel.error}</Notice> : null}
@@ -105,24 +87,6 @@ export function CompanyBillingScreen() {
                   onPress={() => void cancel.run()}
                 />
               ) : null}
-            </Card>
-
-            <Card>
-              <Text bold accessibilityRole="header">
-                {t.redeemHeading}
-              </Text>
-              <TextField
-                label={t.redeemLabel}
-                value={seatCode}
-                onChangeText={setSeatCode}
-                autoCapitalize="characters"
-              />
-              <Button
-                label={t.redeemBtn}
-                disabled={!seatCode.trim()}
-                busy={redeem.pending}
-                onPress={() => void redeem.run()}
-              />
             </Card>
 
             <Text variant="footnote" bold tone="textMuted" accessibilityRole="header">
